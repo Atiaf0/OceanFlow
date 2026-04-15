@@ -1,0 +1,230 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مَدّ | سوق جازان البحري الذكي</title>
+    <meta
+      name="description"
+      content="منصة رقمية ذكية لمنطقة جازان تربط الموردين بالمطاعم والتجار لتحسين التسعير والتوزيع وتقليل هدر المنتجات البحرية."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-bg"></div>
+
+    <header class="top-nav glass-card">
+      <div class="brand">
+        <div class="brand-mark">م</div>
+        <div>
+          <h1>مَدّ</h1>
+          <p>منصة تربط الموردين بالمشترين مباشرة</p>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <button class="nav-link is-active" data-section="homeSection">Home</button>
+        <button class="nav-link" data-section="marketSection">Marketplace</button>
+        <button class="nav-link" data-section="cartSection">السلة <span id="cartCountBadge" class="count-badge">0</span></button>
+        <button class="nav-link" data-section="addSection">Add Product</button>
+        <button id="themeToggle" class="theme-toggle" title="تبديل الوضع البصري">🌙</button>
+      </nav>
+    </header>
+
+    <main class="app-shell">
+      <article id="fishingStatusAlert" class="daily-fishing-alert glass-card" role="status" aria-live="polite">
+        <strong id="fishingStatusTitle">حالة الصيد اليوم: -</strong>
+        <span id="fishingStatusMessage">جاري تحديث حالة الطقس البحرية...</span>
+      </article>
+
+      <section id="homeSection" class="page-section is-active glass-card">
+        <div class="hero-copy">
+          <span class="eyebrow">Jazan Smart Seafood Marketplace</span>
+          <h2>بيع أسرع، توزيع أذكى، وهدر أقل</h2>
+          <p>
+            مَدّ في جازان يربط الصيادين بالمطاعم والتجار عبر سوق رقمي مباشر، مع منطق ذكاء بسيط
+            للتسعير وتحليل الطلب وتوجيه التوزيع.
+          </p>
+          <div class="hero-actions">
+            <button id="goMarketplace" class="btn btn-primary">تصفح المنتجات</button>
+            <button id="goAddProduct" class="btn btn-secondary">أضف منتجك</button>
+          </div>
+        </div>
+        <div class="home-kpis">
+          <article class="kpi-card">
+            <span>إجمالي المنتجات</span>
+            <strong id="homeProductsCount">0</strong>
+          </article>
+          <article class="kpi-card">
+            <span>أعلى منطقة طلبًا</span>
+            <strong id="homeTopRegion">-</strong>
+          </article>
+          <article class="kpi-card">
+            <span>أفضل فرصة سعر</span>
+            <strong id="homeBestPrice">-</strong>
+          </article>
+        </div>
+      </section>
+
+      <section id="marketSection" class="page-section glass-card">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Marketplace</span>
+            <h3>المنتجات البحرية المتاحة</h3>
+          </div>
+        </div>
+
+        <div class="filters-row">
+          <input id="searchInput" class="text-input" type="text" placeholder="ابحث باسم المنتج" />
+          <select id="locationFilter" class="text-input select-input">
+            <option value="جازان">جازان</option>
+          </select>
+          <select id="demandFilter" class="text-input select-input">
+            <option value="all">كل مستويات الطلب</option>
+            <option value="high">طلب مرتفع</option>
+            <option value="medium">طلب متوسط</option>
+            <option value="low">طلب منخفض</option>
+          </select>
+        </div>
+
+        <div id="productsGrid" class="products-grid"></div>
+
+        <article class="insights-panel">
+          <div class="section-head compact">
+            <h4>AI Insights</h4>
+            <button id="refreshInsights" class="text-button">تحديث التحليل</button>
+          </div>
+          <div class="insights-grid">
+            <div class="insight-card">
+              <span>الأكثر طلبًا</span>
+              <strong id="topProductsInsight">-</strong>
+            </div>
+            <div class="insight-card">
+              <span>أفضل منطقة بيع</span>
+              <strong id="topRegionInsight">-</strong>
+            </div>
+            <div class="insight-card">
+              <span>توصية عامة</span>
+              <strong id="generalRecommendation">-</strong>
+            </div>
+          </div>
+          <div id="smartAlerts" class="alerts-list"></div>
+        </article>
+      </section>
+
+      <section id="cartSection" class="page-section glass-card">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Buyer Cart</span>
+            <h3>سلة المشتري</h3>
+          </div>
+        </div>
+
+        <div id="cartItems" class="cart-list"></div>
+
+        <article class="cart-summary">
+          <div class="detail-row"><span>عدد المنتجات</span><strong id="cartItemsCount">0</strong></div>
+          <div class="detail-row"><span>الإجمالي التقريبي</span><strong id="cartTotal">0</strong></div>
+          <button id="clearCartBtn" class="btn btn-secondary" type="button">تفريغ السلة</button>
+        </article>
+      </section>
+
+      <section id="productDetailSection" class="page-section glass-card">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">QR Product View</span>
+            <h3>تفاصيل المنتج عبر QR</h3>
+          </div>
+          <button id="backToMarket" class="btn btn-secondary" type="button">العودة إلى السوق</button>
+        </div>
+
+        <article class="product-detail-card">
+          <div class="detail-row"><span>الاسم</span><strong id="qrProductName">-</strong></div>
+          <div class="detail-row"><span>الكمية</span><strong id="qrProductQty">-</strong></div>
+          <div class="detail-row"><span>السعر</span><strong id="qrProductPrice">-</strong></div>
+          <div class="detail-row"><span>الموقع</span><strong id="qrProductLocation">-</strong></div>
+          <div class="detail-row"><span>الحالة</span><strong id="qrProductStatus">-</strong></div>
+          <div class="detail-row"><span>وقت توثيق الصورة</span><strong id="qrProductCapturedAt">-</strong></div>
+          <div class="detail-photo-wrap">
+            <img id="qrProductImage" class="detail-photo" alt="صورة المنتج" />
+          </div>
+        </article>
+      </section>
+
+      <section id="addSection" class="page-section glass-card">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Seller Panel</span>
+            <h3>إضافة منتج جديد</h3>
+          </div>
+        </div>
+
+        <form id="addProductForm" class="form-grid">
+          <div class="field">
+            <label for="productName">اسم المنتج</label>
+            <select id="productName" class="text-input select-input" required>
+              <option value="سردين" selected>سردين</option>
+              <option value="روبيان">روبيان</option>
+              <option value="دنيس">دنيس</option>
+              <option value="سمك بلطي">سمك بلطي</option>
+              <option value="قاروص">قاروص</option>
+              <option value="تونة">تونة</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="productQty">الكمية (كجم)</label>
+            <input id="productQty" class="text-input" type="number" min="1" placeholder="مثال: 300" required />
+          </div>
+
+          <div class="field">
+            <label for="productPrice">سعر الكيلو (ثابت حسب النوع)</label>
+            <input id="productPrice" class="text-input" type="number" min="1" required readonly />
+          </div>
+
+          <div class="field">
+            <label for="productLocation">الموقع</label>
+            <select id="productLocation" class="text-input select-input" required>
+              <option value="جازان" selected>جازان</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="productDemand">مستوى الطلب</label>
+            <select id="productDemand" class="text-input select-input" required>
+              <option value="high">مرتفع</option>
+              <option value="medium" selected>متوسط</option>
+              <option value="low">منخفض</option>
+            </select>
+          </div>
+
+          <div class="field camera-field">
+            <label>تصوير المنتج (مباشر)</label>
+            <div class="camera-stage">
+              <video id="cameraPreview" class="camera-preview" autoplay playsinline muted></video>
+              <canvas id="captureCanvas" class="capture-canvas" aria-hidden="true"></canvas>
+              <img id="capturedPreview" class="captured-preview" alt="صورة المنتج الموثقة" />
+            </div>
+            <div class="camera-actions">
+              <button id="startCameraBtn" class="btn btn-secondary" type="button">تشغيل الكاميرا</button>
+              <button id="capturePhotoBtn" class="btn btn-primary" type="button">التقاط فوري</button>
+              <button id="retakePhotoBtn" class="btn btn-secondary" type="button">إعادة التصوير</button>
+            </div>
+            <p id="captureMeta" class="capture-meta">الصورة يجب أن تُلتقط الآن من الكاميرا مباشرة ولا يمكن رفعها من أي مصدر خارجي.</p>
+          </div>
+
+          <button class="btn btn-primary" type="submit">حفظ المنتج</button>
+        </form>
+
+        <p id="formMessage" class="form-message"></p>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
